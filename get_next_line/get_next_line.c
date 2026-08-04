@@ -6,13 +6,13 @@
 /*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:54:48 by yussen            #+#    #+#             */
-/*   Updated: 2025/08/09 06:10:47 by yussen           ###   ########.fr       */
+/*   Updated: 2026/08/04 20:54:47 by yussen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static	void	ft_and_juctice_for_all(char *s1, char *s2)
+static	void	ft_free_all(char *s1, char *s2)
 {
 	free(s1);
 	free(s2);
@@ -87,7 +87,7 @@ static char	*ft_read(int fd, char *buff)
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read < 0 || (!bytes_read && !*buff))
 		{
-			ft_and_juctice_for_all(buffer, buff);
+			ft_free_all(buffer, buff);
 			return (NULL);
 		}
 		if (!bytes_read)
