@@ -14,7 +14,7 @@
 # define CUB3D_H
 # include "minilibx-linux/mlx.h"
 # include "get_next_line/get_next_line.h"
-# include "libft-42/libft.h"
+# include "libft/libft.h"
 # include <fcntl.h>
 # include <math.h>
 
