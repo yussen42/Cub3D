@@ -105,10 +105,6 @@ void	right_helper(t_game *game);
 int		is_wall_at(t_game *game, double x, double y);
 
 /* utils -- [yussen] */
-char	*ft_strdup(const char *s);
-void	ft_putchar_fd(char c, int fd);
-void	ft_putnbr_fd(int n, int fd);
-void	ft_putstr_fd(char *s, int fd);
 int		ft_strlen_new(char *str);
 void	free_img(t_game *game);
 
