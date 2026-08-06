@@ -15,7 +15,6 @@
 # include "minilibx-linux/mlx.h"
 # include "get_next_line/get_next_line.h"
 # include <fcntl.h>
-# include <string.h>
 # include <math.h>
 
 # define WIN_WIDTH   1280
