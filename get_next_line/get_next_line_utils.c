@@ -6,24 +6,11 @@
 /*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:54:50 by yussen            #+#    #+#             */
-/*   Updated: 2025/08/02 14:49:49 by yussen           ###   ########.fr       */
+/*   Updated: 2026/08/07 20:08:26 by yussen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-
-size_t	ft_strlen(const char *s)
-{
-	size_t	i;
-
-	i = 0;
-
-	while(s[i])
-	{
-		i++;
-	}
-	return (i);
-}
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
@@ -94,18 +81,4 @@ void	*ft_calloc(size_t nmemb, size_t size)
 		i++;
 	}
 	return (res);
-}
-
-char	*ft_strchr(char *s, char c)
-{
-	int	i;
-
-	i = 0;
-	while (s[i])
-	{
-		if (s[i] == c)
-			return (&s[i]);
-		i++;
-	}
-	return(NULL);
 }
