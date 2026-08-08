@@ -16,5 +16,6 @@ int		main(int ac, char **av)
 {
 	(void)ac;
 	(void)av;
+	t_game *game = malloc(sizeof(t_game));
 	return 0;
 }

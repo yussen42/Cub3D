@@ -84,6 +84,8 @@ int		file_name_checker(char *str);
 int		flood_fill(t_game *game);
 int		check_diff_c(t_game *game);
 void	ft_free_temp(char **str);
+void	free_map(char **map);
+void	error_map(t_game *game, int fd, char **map);
 
 /* render loop / hooks -- shared, mostly [yussen] sets up, [eratasoy] fills logic */
 void	the_game(t_game *game);
