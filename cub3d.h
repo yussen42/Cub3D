@@ -22,6 +22,12 @@
 # define WIN_HEIGHT  720
 # define MOVE_SPEED  0.05
 # define ROT_SPEED   0.03
+# define ID_NO 0
+# define ID_SO 1
+# define ID_WE 2
+# define ID_EA 3
+# define ID_F  4
+# define ID_C  5
 
 typedef struct s_game
 {

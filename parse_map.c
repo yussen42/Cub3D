@@ -29,13 +29,24 @@ static int	is_empty_line(char *line)
 	return (1);
 }
 
-static int	match_identifier(char *line)
+static int	get_id(char *line)
 {
-	// trim edilmis satirin NO/SO/WE/EA/F/C'den hangisiyle basladigini bul
-	// bulamazsan ne dondurecegine karar ver (orn. -1)
+	if (ft_strncmp(line, "NO ", 3) == 0 || ft_strncmp(line, "NO\t", 3) == 0)
+		return (ID_NO);
+	if (ft_strncmp(line, "SO ", 3) == 0 || ft_strncmp(line, "SO\t", 3) == 0)
+		return (ID_SO);
+	if (ft_strncmp(line, "WE ", 3) == 0 || ft_strncmp(line, "WE\t", 3) == 0)
+		return (ID_WE);
+	if (ft_strncmp(line, "EA ", 3) == 0 || ft_strncmp(line, "EA\t", 3) == 0)
+		return (ID_EA);
+	if (ft_strncmp(line, "F ", 2) == 0 || ft_strncmp(line, "F\t", 2) == 0)
+		return (ID_F);
+	if (ft_strncmp(line, "C ", 2) == 0 || ft_strncmp(line, "C\t", 2) == 0)
+		return (ID_C);
+	return (-1);
 }
 
-static void	dispatch_identifier(t_game *game, char *line, int id)
+static void	send_id(t_game *game, char *line, int id)
 {
 	// id'ye gore parse_texture_line / parse_color_line'a yonlendir
 }
