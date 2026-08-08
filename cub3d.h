@@ -77,6 +77,7 @@ void	init_game(t_game *game, int fd);
 
 /* parsing -- [yussen] */
 char	**read_map(int fd, t_game *game);
+int		parse_map(t_game *game, char **lines);
 int		parse_identifiers(t_game *game, char **lines);
 int		parse_texture_line(t_game *game, char *line);
 int		parse_color_line(char *line, int rgb[3]);

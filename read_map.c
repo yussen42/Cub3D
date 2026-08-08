@@ -5,63 +5,63 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/08 03:10:27 by yussen            #+#    #+#             */
-/*   Updated: 2026/08/08 03:10:27 by yussen           ###   ########.fr       */
+/*   Created: 2026/08/08 21:31:25 by yussen            #+#    #+#             */
+/*   Updated: 2026/08/08 21:31:25 by yussen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static char	**alloc_map(int fd, t_game *game, char *first_line)
+static char	**alloc_lines(int fd, t_game *game, char *first_line)
 {
-	char	**map;
+	char	**lines;
 
-	map = (char **)malloc(4024 * sizeof(char *));
-	if (!map)
+	lines = (char **)malloc(4024 * sizeof(char *));
+	if (!lines)
 	{
 		free(first_line);
 		error_map(game, fd, NULL);
 	}
-	map[0] = first_line;
-	return (map);
+	lines[0] = first_line;
+	return (lines);
 }
 
-static void	fill_map(int fd, t_game *game, char **map)
+static void	fill_lines(int fd, t_game *game, char **lines)
 {
-	char	*map_line;
+	char	*line;
 	int		i;
 
 	i = 1;
 	while (1)
 	{
 		if (i >= 4023)
-			error_map(game, fd, map);
-		map_line = get_next_line(fd);
-		if (!map_line)
+			error_map(game, fd, lines);
+		line = get_next_line(fd);
+		if (!line)
 			break ;
-		map[i] = map_line;
+		lines[i] = line;
 		i++;
 	}
-	map[i] = NULL;
+	lines[i] = NULL;
 }
 
 static char	**read_map_helper(int fd, t_game *game)
 {
 	char	*first_line;
-	char	**map;
+	char	**lines;
 
 	first_line = get_next_line(fd);
 	if (!first_line)
 		error_map(game, fd, NULL);
-	map = alloc_map(fd, game, first_line);
-	fill_map(fd, game, map);
-	return (map);
+	lines = alloc_lines(fd, game, first_line);
+	fill_lines(fd, game, lines);
+	return (lines);
 }
 
 char	**read_map(int fd, t_game *game)
 {
-	char	**map;
+	char	**lines;
 
-	map = read_map_helper(fd, game);
-	return (map);
+	lines = read_map_helper(fd, game);
+	return (lines);
 }
