@@ -64,8 +64,30 @@ static void	send_id(t_game *game, char *line, int id)
 
 static void	copy_map_lines(t_game *game, char **lines, int start_index)
 {
-	// start_index'ten NULL'a kadar olan satirlari game->map'e
-	// dokunmadan kopyala, game->rows / game->cols'u hesapla
+	int	i;
+	int	len;
+
+	game->rows = 0;
+	while (lines[start_index + game->rows])
+		game->rows++;
+	game->map = (char **)malloc((game->rows + 1) * sizeof(char *));
+	if (!game->map)
+		exit_error(game);
+	i = 0;
+	game->cols = 0;
+	while (i < game->rows)
+	{
+		game->map[i] = ft_strdup(lines[start_index + i]);
+		if (!game->map[i])
+			exit_error(game);
+		len = ft_strlen(game->map[i]);
+		if (len > 0 && game->map[i][len - 1] == '\n')
+			game->map[i][--len] = '\0';
+		if (len > game->cols)
+			game->cols = len;
+		i++;
+	}
+	game->map[i] = NULL;
 }
 
 int	parse_map(t_game *game, char **lines)
