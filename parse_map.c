@@ -48,7 +48,18 @@ static int	get_id(char *line)
 
 static void	send_id(t_game *game, char *line, int id)
 {
-	// id'ye gore parse_texture_line / parse_color_line'a yonlendir
+	if (id == ID_NO)
+		parse_no(game, line);
+	else if (id == ID_SO)
+		parse_so(game, line);
+	else if (id == ID_WE)
+		parse_we(game, line);
+	else if (id == ID_EA)
+		parse_ea(game, line);
+	else if (id == ID_F)
+		parse_color_line(line, game->floor_rgb);
+	else if (id == ID_C)
+		parse_color_line(line, game->ceil_rgb);
 }
 
 static void	copy_map_lines(t_game *game, char **lines, int start_index)
