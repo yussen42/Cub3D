@@ -12,11 +12,11 @@
 
 #include "cub3d.h"
 
-static char	*extract_path(char *line, int skip)
+static char	*extract_path(char *line, size_t skip)
 {
-	int		start;
-	int		end;
-	int		len;
+	size_t		start;
+	size_t		end;
+	size_t		len;
 
 	start = skip;
 	while (line[start] == ' ' || line[start] == '\t')
@@ -27,7 +27,7 @@ static char	*extract_path(char *line, int skip)
 	len = end - start;
 	if (len < 0)
 		len = 0;
-	return (ft_substr(line, start, (size_t)len));
+	return (ft_substr(line, start, len));
 }
 
 int	parse_no(t_game *game, char *line)
