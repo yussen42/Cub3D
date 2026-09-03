@@ -45,7 +45,9 @@ static int	next_component(char *line, int *i, int last)
 			return (-1);
 		(*i)++;
 	}
-	else if (line[*i] != '\0' && line[*i] != '\n')
+	else if (line[*i] == '\r')
+		(*i)++;
+	if (last && line[*i] != '\0' && line[*i] != '\n')
 		return (-1);
 	return (n);
 }

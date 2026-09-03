@@ -14,9 +14,9 @@
 
 static char	*extract_path(char *line, size_t skip)
 {
-	size_t		start;
-	size_t		end;
-	size_t		len;
+	size_t	start;
+	size_t	end;
+	size_t	len;
 
 	start = skip;
 	while (line[start] == ' ' || line[start] == '\t')
@@ -24,9 +24,12 @@ static char	*extract_path(char *line, size_t skip)
 	end = ft_strlen(line);
 	if (end > 0 && line[end - 1] == '\n')
 		end--;
-	len = end - start;
-	if (len < 0)
+	if (end > 0 && line[end - 1] == '\r')
+		end--;
+	if (end < start)
 		len = 0;
+	else
+		len = end - start;
 	return (ft_substr(line, start, len));
 }
 

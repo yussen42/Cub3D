@@ -91,7 +91,8 @@ static void	copy_map_lines(t_game *game, char **lines, int start_index)
 		if (!game->map[i])
 			exit_error(game);
 		len = ft_strlen(game->map[i]);
-		if (len > 0 && game->map[i][len - 1] == '\n')
+		while (len > 0 && (game->map[i][len - 1] == '\n'
+				|| game->map[i][len - 1] == '\r'))
 			game->map[i][--len] = '\0';
 		if (len > game->cols)
 			game->cols = len;

@@ -6,7 +6,7 @@
 /*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:54:50 by yussen            #+#    #+#             */
-/*   Updated: 2026/08/07 20:08:26 by yussen           ###   ########.fr       */
+/*   Updated: 2026/09/03 16:47:07 by yussen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,15 +69,14 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	size_t	i;
 	char	*temp;
 
-	temp = (char *)res;
-	i = 0;
 	res = malloc(size * nmemb);
 	if (!res)
 		return (NULL);
-	while(temp[i] && i < nmemb * size)
+	temp = (char *)res;
+	i = 0;
+	while (i < nmemb * size)
 	{
 		temp[i] = 0;
-		
 		i++;
 	}
 	return (res);
