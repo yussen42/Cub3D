@@ -57,9 +57,19 @@ static void	send_id(t_game *game, char *line, int id)
 	else if (id == ID_EA)
 		parse_ea(game, line);
 	else if (id == ID_F)
-		parse_color_line(line, game->floor_rgb);
+	{
+		if (game->floor_rgb[0] != -1)
+			exit_error(game);
+		if (!parse_color_line(line, game->floor_rgb))
+			exit_error(game);
+	}
 	else if (id == ID_C)
-		parse_color_line(line, game->ceil_rgb);
+	{
+		if (game->ceil_rgb[0] != -1)
+			exit_error(game);
+		if (!parse_color_line(line, game->ceil_rgb))
+			exit_error(game);
+	}
 }
 
 static void	copy_map_lines(t_game *game, char **lines, int start_index)
@@ -92,9 +102,25 @@ static void	copy_map_lines(t_game *game, char **lines, int start_index)
 
 int	parse_map(t_game *game, char **lines)
 {
-	// lines uzerinde gez:
-	//  - is_empty_line ise atla
-	//  - match_identifier ile tanidiysa dispatch_identifier'a yonlendir
-	//  - tanimadiysa "map basladi" de, copy_map_lines'i cagir, dur
-	// 6 identifier'in hepsi bulundu mu diye ayrica kontrol et
+	int	i;
+	int	id;
+
+	i = 0;
+	while (lines[i])
+	{
+		if (!is_empty_line(lines[i]))
+		{
+			id = get_id(lines[i]);
+			if (id == -1)
+				break ;
+			send_id(game, lines[i], id);
+		}
+		i++;
+	}
+	if (!lines[i])
+		exit_error(game);
+	copy_map_lines(game, lines, i);
+	if (!game->no_path || !game->so_path || !game->we_path || !game->ea_path)
+		exit_error(game);
+	return (1);
 }
