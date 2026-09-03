@@ -16,6 +16,7 @@ SRC =	main.c\
 		parse_color_line.c\
 		check_diff_c.c\
 		check_missing_colors.c\
+		flood_fill.c\
 		get_next_line/get_next_line.c\
 		get_next_line/get_next_line_utils.c\
 

@@ -55,7 +55,7 @@ int	main(int ac, char **av)
 	parse_map(game, lines);
 	check_missing_colors(game);
 	check_diff_c(game);
-	// flood_fill(game); -- henuz yazilmadi, eklenince buraya acilacak
+	flood_fill(game);
 	free_map(lines);
 	ft_putstr_fd("parsing OK\n", 1);
 	free_map(game->map);
