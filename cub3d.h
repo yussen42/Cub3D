@@ -77,16 +77,13 @@ typedef struct s_game
 
 /* main / setup -- [yussen] */
 int		main(int ac, char **av);
-void	check_error(t_game *game);
 void	exit_error(t_game *game);
 void	init_game(t_game *game, int fd);
 
 /* parsing -- [yussen] */
 char	**read_map(int fd, t_game *game);
 int		parse_map(t_game *game, char **lines);
-int		parse_identifiers(t_game *game, char **lines);
 void	check_missing_colors(t_game *game);
-int		parse_texture_line(t_game *game, char *line);
 int		parse_no(t_game *game, char *line);
 int		parse_so(t_game *game, char *line);
 int		parse_we(t_game *game, char *line);
