@@ -78,7 +78,8 @@ typedef struct s_game
 /* main / setup -- [yussen] */
 int		main(int ac, char **av);
 void	exit_error(t_game *game);
-void	init_game(t_game *game, int fd);
+void	init_game(t_game *game);
+void	init_textures(t_game *game);
 
 /* parsing -- [yussen] */
 char	**read_map(int fd, t_game *game);

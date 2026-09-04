@@ -83,8 +83,6 @@ int	main(int ac, char **av)
 	lines = open_and_parse(game, av[1]);
 	check_error(game);
 	free_map(lines);
-	ft_putstr_fd("parsing OK\n", 1);
-	free_map(game->map);
-	free(game);
+	init_game(game);
 	return (0);
 }

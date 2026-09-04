@@ -1,0 +1,50 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_game.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/04 12:00:00 by yussen            #+#    #+#             */
+/*   Updated: 2026/09/04 12:00:00 by yussen           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "cub3d.h"
+
+static void	init_window(t_game *game)
+{
+	game->mlx = mlx_init();
+	if (!game->mlx)
+		exit_error(game);
+	game->win = mlx_new_window(game->mlx, game->width, game->height, "cub3D");
+	if (!game->win)
+		exit_error(game);
+}
+
+static void	init_frame(t_game *game)
+{
+	game->frame_img = mlx_new_image(game->mlx, game->width, game->height);
+	if (!game->frame_img)
+		exit_error(game);
+	game->frame_addr = mlx_get_data_addr(game->frame_img, &game->frame_bpp,
+			&game->frame_line_len, &game->frame_endian);
+}
+
+static void	init_colors(t_game *game)
+{
+	game->floor_color = (game->floor_rgb[0] << 16)
+		| (game->floor_rgb[1] << 8) | game->floor_rgb[2];
+	game->ceil_color = (game->ceil_rgb[0] << 16)
+		| (game->ceil_rgb[1] << 8) | game->ceil_rgb[2];
+}
+
+void	init_game(t_game *game)
+{
+	game->width = WIN_WIDTH;
+	game->height = WIN_HEIGHT;
+	init_window(game);
+	init_frame(game);
+	init_colors(game);
+	init_textures(game);
+}

@@ -17,6 +17,9 @@ SRC =	main.c\
 		check_diff_c.c\
 		check_missing_colors.c\
 		flood_fill.c\
+		init_game.c\
+		init_textures.c\
+		free_img.c\
 		get_next_line/get_next_line.c\
 		get_next_line/get_next_line_utils.c\
 
