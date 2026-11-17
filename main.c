@@ -15,60 +15,39 @@
 static void	check_args(int ac, char **av)
 {
 	if (ac != 2)
-	{
-		ft_putstr_fd("Error\n", 2);
-		ft_putstr_fd("usage: ./cub3D <map.cub>\n", 2);
-		exit(1);
-	}
-	if (!file_name_checker(av[1]))
-	{
-		ft_putstr_fd("Error\n", 2);
-		ft_putstr_fd("map file must have .cub extension\n", 2);
-		exit(1);
-	}
+		exit_error(NULL, "usage: ./cub3D <map.cub>");
+	if (!file_name_checker(av[1], ".cub"))
+		exit_error(NULL, "map file must have .cub extension");
 }
 
 static t_game	*init_defaults(void)
 {
 	t_game	*game;
 
-	game = (t_game *)malloc(sizeof(t_game));
+	game = (t_game *)ft_calloc(1, sizeof(t_game));
 	if (!game)
-	{
-		ft_putstr_fd("Error\n", 2);
-		exit(1);
-	}
-	game->no_path = NULL;
-	game->so_path = NULL;
-	game->we_path = NULL;
-	game->ea_path = NULL;
+		exit_error(NULL, "memory allocation failed");
 	game->floor_rgb[0] = -1;
 	game->ceil_rgb[0] = -1;
 	return (game);
 }
 
-static char	**open_and_parse(t_game *game, char *path)
+static void	open_and_parse(t_game *game, char *path)
 {
-	int		fd;
-	char	**lines;
+	int	fd;
 
 	fd = open(path, O_RDONLY);
 	if (fd < 0)
-	{
-		free(game);
-		ft_putstr_fd("Error\n", 2);
-		ft_putstr_fd("could not open file\n", 2);
-		exit(1);
-	}
-	lines = read_map(fd, game);
+		exit_error(game, "could not open map file");
+	game->lines = read_map(fd, game);
 	close(fd);
-	parse_map(game, lines);
-	return (lines);
+	parse_map(game, game->lines);
+	free_map(game->lines);
+	game->lines = NULL;
 }
 
 static void	check_error(t_game *game)
 {
-	check_missing_colors(game);
 	check_diff_c(game);
 	flood_fill(game);
 }
@@ -76,13 +55,12 @@ static void	check_error(t_game *game)
 int	main(int ac, char **av)
 {
 	t_game	*game;
-	char	**lines;
 
 	check_args(ac, av);
 	game = init_defaults();
-	lines = open_and_parse(game, av[1]);
+	open_and_parse(game, av[1]);
 	check_error(game);
-	free_map(lines);
 	init_game(game);
+	the_game(game);
 	return (0);
 }

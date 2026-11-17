@@ -16,19 +16,21 @@ static void	init_window(t_game *game)
 {
 	game->mlx = mlx_init();
 	if (!game->mlx)
-		exit_error(game);
+		exit_error(game, "mlx_init failed (no display available?)");
 	game->win = mlx_new_window(game->mlx, game->width, game->height, "cub3D");
 	if (!game->win)
-		exit_error(game);
+		exit_error(game, "could not create window");
 }
 
 static void	init_frame(t_game *game)
 {
 	game->frame_img = mlx_new_image(game->mlx, game->width, game->height);
 	if (!game->frame_img)
-		exit_error(game);
+		exit_error(game, "could not create frame image");
 	game->frame_addr = mlx_get_data_addr(game->frame_img, &game->frame_bpp,
 			&game->frame_line_len, &game->frame_endian);
+	if (!game->frame_addr)
+		exit_error(game, "could not get frame image address");
 }
 
 static void	init_colors(t_game *game)
@@ -43,6 +45,7 @@ void	init_game(t_game *game)
 {
 	game->width = WIN_WIDTH;
 	game->height = WIN_HEIGHT;
+	init_player(game);
 	init_window(game);
 	init_frame(game);
 	init_colors(game);

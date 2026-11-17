@@ -12,63 +12,36 @@
 
 #include "cub3d.h"
 
-static char	*extract_path(char *line, size_t skip)
+static int	set_path(t_game *game, char **dst, char *line)
 {
-	size_t	start;
-	size_t	end;
-	size_t	len;
-
-	start = skip;
-	while (line[start] == ' ' || line[start] == '\t')
-		start++;
-	end = ft_strlen(line);
-	if (end > 0 && line[end - 1] == '\n')
-		end--;
-	if (end > 0 && line[end - 1] == '\r')
-		end--;
-	if (end < start)
-		len = 0;
-	else
-		len = end - start;
-	return (ft_substr(line, start, len));
+	if (*dst)
+		exit_error(game, "duplicate texture identifier (NO, SO, WE or EA)");
+	*dst = extract_path(line, 2);
+	if (!*dst)
+		exit_error(game, "memory allocation failed");
+	if (!**dst)
+		exit_error(game, "texture path is empty");
+	if (!file_name_checker(*dst, ".xpm"))
+		exit_error(game, "texture file must have .xpm extension");
+	return (1);
 }
 
 int	parse_no(t_game *game, char *line)
 {
-	if (game->no_path)
-		exit_error(game);
-	game->no_path = extract_path(line, 3);
-	if (!game->no_path)
-		exit_error(game);
-	return (1);
+	return (set_path(game, &game->no_path, line));
 }
 
 int	parse_so(t_game *game, char *line)
 {
-	if (game->so_path)
-		exit_error(game);
-	game->so_path = extract_path(line, 3);
-	if (!game->so_path)
-		exit_error(game);
-	return (1);
+	return (set_path(game, &game->so_path, line));
 }
 
 int	parse_we(t_game *game, char *line)
 {
-	if (game->we_path)
-		exit_error(game);
-	game->we_path = extract_path(line, 3);
-	if (!game->we_path)
-		exit_error(game);
-	return (1);
+	return (set_path(game, &game->we_path, line));
 }
 
 int	parse_ea(t_game *game, char *line)
 {
-	if (game->ea_path)
-		exit_error(game);
-	game->ea_path = extract_path(line, 3);
-	if (!game->ea_path)
-		exit_error(game);
-	return (1);
+	return (set_path(game, &game->ea_path, line));
 }

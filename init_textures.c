@@ -12,22 +12,25 @@
 
 #include "cub3d.h"
 
-static void	load_one_texture(t_game *game, char *path, void **img,
-	int *width, int *height)
+static void	*load_one_texture(t_game *game, char *path, int *width,
+	int *height)
 {
-	*img = mlx_xpm_file_to_image(game->mlx, path, width, height);
-	if (!*img)
-		exit_error(game);
+	void	*img;
+
+	img = mlx_xpm_file_to_image(game->mlx, path, width, height);
+	if (!img)
+		exit_error(game, "could not load texture (missing or invalid .xpm)");
+	return (img);
 }
 
 void	init_textures(t_game *game)
 {
-	load_one_texture(game, game->no_path, &game->t_no,
-		&game->no_width, &game->no_height);
-	load_one_texture(game, game->so_path, &game->t_so,
-		&game->so_width, &game->so_height);
-	load_one_texture(game, game->we_path, &game->t_we,
-		&game->we_width, &game->we_height);
-	load_one_texture(game, game->ea_path, &game->t_ea,
-		&game->ea_width, &game->ea_height);
+	game->t_no = load_one_texture(game, game->no_path,
+			&game->no_width, &game->no_height);
+	game->t_so = load_one_texture(game, game->so_path,
+			&game->so_width, &game->so_height);
+	game->t_we = load_one_texture(game, game->we_path,
+			&game->we_width, &game->we_height);
+	game->t_ea = load_one_texture(game, game->ea_path,
+			&game->ea_width, &game->ea_height);
 }

@@ -16,23 +16,20 @@ void	free_map(char **map)
 {
 	int	i;
 
+	if (!map)
+		return ;
 	i = 0;
 	while (map[i])
-		i++;
-	while (i != 0)
 	{
-		i--;
 		free(map[i]);
+		i++;
 	}
 	free(map);
 }
 
-void	error_map(t_game *game, int fd, char **map)
+void	error_map(t_game *game, int fd, char **map, char *msg)
 {
-	write(2, "Error\n", 6);
-	if (map)
-		free_map(map);
+	free_map(map);
 	close(fd);
-	free(game);
-	exit(1);
+	exit_error(game, msg);
 }

@@ -12,23 +12,6 @@
 
 #include "cub3d.h"
 
-static int	is_empty_line(char *line)
-{
-	int	i;
-
-	i = 0;
-	if (!line)
-		return (0);
-	while (line[i])
-	{
-		if ((line[i] == ' ') || (line[i] >= 9 && line[i] <= 13))
-			i++;
-		else
-			return (0);
-	}
-	return (1);
-}
-
 static int	get_id(char *line)
 {
 	if (ft_strncmp(line, "NO ", 3) == 0 || ft_strncmp(line, "NO\t", 3) == 0)
@@ -46,6 +29,14 @@ static int	get_id(char *line)
 	return (-1);
 }
 
+static void	set_color(t_game *game, char *line, int rgb[3])
+{
+	if (rgb[0] != -1)
+		exit_error(game, "duplicate color identifier (F or C)");
+	if (!parse_color_line(line, rgb))
+		exit_error(game, "invalid color, expected R,G,B with values 0-255");
+}
+
 static void	send_id(t_game *game, char *line, int id)
 {
 	if (id == ID_NO)
@@ -57,19 +48,9 @@ static void	send_id(t_game *game, char *line, int id)
 	else if (id == ID_EA)
 		parse_ea(game, line);
 	else if (id == ID_F)
-	{
-		if (game->floor_rgb[0] != -1)
-			exit_error(game);
-		if (!parse_color_line(line, game->floor_rgb))
-			exit_error(game);
-	}
+		set_color(game, line, game->floor_rgb);
 	else if (id == ID_C)
-	{
-		if (game->ceil_rgb[0] != -1)
-			exit_error(game);
-		if (!parse_color_line(line, game->ceil_rgb))
-			exit_error(game);
-	}
+		set_color(game, line, game->ceil_rgb);
 }
 
 static void	copy_map_lines(t_game *game, char **lines, int start_index)
@@ -77,19 +58,17 @@ static void	copy_map_lines(t_game *game, char **lines, int start_index)
 	int	i;
 	int	len;
 
-	game->rows = 0;
-	while (lines[start_index + game->rows])
-		game->rows++;
-	game->map = (char **)malloc((game->rows + 1) * sizeof(char *));
+	game->rows = count_map_rows(game, lines, start_index);
+	game->map = (char **)ft_calloc(game->rows + 1, sizeof(char *));
 	if (!game->map)
-		exit_error(game);
+		exit_error(game, "memory allocation failed");
 	i = 0;
 	game->cols = 0;
 	while (i < game->rows)
 	{
 		game->map[i] = ft_strdup(lines[start_index + i]);
 		if (!game->map[i])
-			exit_error(game);
+			exit_error(game, "memory allocation failed");
 		len = ft_strlen(game->map[i]);
 		while (len > 0 && (game->map[i][len - 1] == '\n'
 				|| game->map[i][len - 1] == '\r'))
@@ -98,30 +77,32 @@ static void	copy_map_lines(t_game *game, char **lines, int start_index)
 			game->cols = len;
 		i++;
 	}
-	game->map[i] = NULL;
 }
 
 int	parse_map(t_game *game, char **lines)
 {
-	int	i;
-	int	id;
+	int		i;
+	int		id;
+	char	*trimmed;
 
 	i = 0;
 	while (lines[i])
 	{
 		if (!is_empty_line(lines[i]))
 		{
-			id = get_id(lines[i]);
+			trimmed = skip_spaces(lines[i]);
+			id = get_id(trimmed);
 			if (id == -1)
 				break ;
-			send_id(game, lines[i], id);
+			send_id(game, trimmed, id);
 		}
 		i++;
 	}
-	if (!lines[i])
-		exit_error(game);
-	copy_map_lines(game, lines, i);
 	if (!game->no_path || !game->so_path || !game->we_path || !game->ea_path)
-		exit_error(game);
+		exit_error(game, "missing texture identifier (NO, SO, WE or EA)");
+	check_missing_colors(game);
+	if (!lines[i])
+		exit_error(game, "map is missing");
+	copy_map_lines(game, lines, i);
 	return (1);
 }

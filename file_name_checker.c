@@ -12,23 +12,18 @@
 
 #include "cub3d.h"
 
-int	file_name_checker(char *str)
+int	file_name_checker(char *str, char *ext)
 {
-	size_t	i;
-	size_t	j;
-	char	*extension;
+	size_t	len;
+	size_t	ext_len;
 
-	extension = ".cub";
-	j = 0;
-	if (ft_strlen(str) <= 4)
+	len = ft_strlen(str);
+	ext_len = ft_strlen(ext);
+	if (len <= ext_len)
 		return (0);
-	i = ft_strlen(str) - 4;
-	while (str[i])
-	{
-		if (str[i] != extension[j])
-			return (0);
-		i++;
-		j++;
-	}
+	if (str[len - ext_len - 1] == '/')
+		return (0);
+	if (ft_strncmp(str + len - ext_len, ext, ext_len) != 0)
+		return (0);
 	return (1);
 }

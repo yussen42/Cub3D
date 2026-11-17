@@ -12,14 +12,45 @@
 
 #include "cub3d.h"
 
-void	exit_error(t_game *game)
+static void	free_paths(t_game *game)
 {
-	write(2, "Error\n", 6);
-	if (game)
+	free(game->no_path);
+	free(game->so_path);
+	free(game->we_path);
+	free(game->ea_path);
+}
+
+void	free_game(t_game *game)
+{
+	if (!game)
+		return ;
+	free_map(game->lines);
+	free_map(game->map);
+	free_paths(game);
+	if (game->mlx)
 	{
-		if (game->map)
-			free_map(game->map);
-		free(game);
+		free_img(game);
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
 	}
+	free(game);
+}
+
+void	exit_error(t_game *game, char *msg)
+{
+	ft_putstr_fd("Error\n", 2);
+	if (msg)
+	{
+		ft_putstr_fd(msg, 2);
+		ft_putstr_fd("\n", 2);
+	}
+	free_game(game);
 	exit(1);
+}
+
+int	close_game(t_game *game)
+{
+	free_game(game);
+	exit(0);
+	return (0);
 }

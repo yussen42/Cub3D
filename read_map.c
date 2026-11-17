@@ -12,18 +12,16 @@
 
 #include "cub3d.h"
 
-static char	**alloc_lines(int fd, t_game *game, char *first_line)
+static void	drain_fd(int fd)
 {
-	char	**lines;
+	char	*line;
 
-	lines = (char **)malloc(4024 * sizeof(char *));
-	if (!lines)
+	line = get_next_line(fd);
+	while (line)
 	{
-		free(first_line);
-		error_map(game, fd, NULL);
+		free(line);
+		line = get_next_line(fd);
 	}
-	lines[0] = first_line;
-	return (lines);
 }
 
 static void	fill_lines(int fd, t_game *game, char **lines)
@@ -34,34 +32,37 @@ static void	fill_lines(int fd, t_game *game, char **lines)
 	i = 1;
 	while (1)
 	{
-		if (i >= 4023)
-			error_map(game, fd, lines);
 		line = get_next_line(fd);
 		if (!line)
 			break ;
+		if (i >= MAX_LINES - 1)
+		{
+			free(line);
+			drain_fd(fd);
+			error_map(game, fd, lines, "map file is too long");
+		}
 		lines[i] = line;
 		i++;
 	}
 	lines[i] = NULL;
 }
 
-static char	**read_map_helper(int fd, t_game *game)
+char	**read_map(int fd, t_game *game)
 {
 	char	*first_line;
 	char	**lines;
 
 	first_line = get_next_line(fd);
 	if (!first_line)
-		error_map(game, fd, NULL);
-	lines = alloc_lines(fd, game, first_line);
+		error_map(game, fd, NULL, "map file is empty or unreadable");
+	lines = (char **)ft_calloc(MAX_LINES, sizeof(char *));
+	if (!lines)
+	{
+		free(first_line);
+		drain_fd(fd);
+		error_map(game, fd, NULL, "memory allocation failed");
+	}
+	lines[0] = first_line;
 	fill_lines(fd, game, lines);
-	return (lines);
-}
-
-char	**read_map(int fd, t_game *game)
-{
-	char	**lines;
-
-	lines = read_map_helper(fd, game);
 	return (lines);
 }

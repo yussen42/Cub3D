@@ -12,6 +12,12 @@
 
 #include "cub3d.h"
 
+static void	skip_blanks(char *line, int *i)
+{
+	while (line[*i] == ' ' || line[*i] == '\t')
+		(*i)++;
+}
+
 static int	parse_one_number(char *line, int *i)
 {
 	int	n;
@@ -19,6 +25,7 @@ static int	parse_one_number(char *line, int *i)
 
 	n = 0;
 	has_digit = 0;
+	skip_blanks(line, i);
 	while (line[*i] >= '0' && line[*i] <= '9')
 	{
 		n = n * 10 + (line[*i] - '0');
@@ -27,6 +34,7 @@ static int	parse_one_number(char *line, int *i)
 		has_digit = 1;
 		(*i)++;
 	}
+	skip_blanks(line, i);
 	if (!has_digit)
 		return (-1);
 	return (n);
@@ -44,10 +52,11 @@ static int	next_component(char *line, int *i, int last)
 		if (line[*i] != ',')
 			return (-1);
 		(*i)++;
+		return (n);
 	}
-	else if (line[*i] == '\r')
+	while (line[*i] == '\r' || line[*i] == '\n')
 		(*i)++;
-	if (last && line[*i] != '\0' && line[*i] != '\n')
+	if (line[*i] != '\0')
 		return (-1);
 	return (n);
 }
@@ -56,21 +65,17 @@ int	parse_color_line(char *line, int rgb[3])
 {
 	int	i;
 	int	n;
+	int	k;
 
-	i = 2;
-	while (line[i] == ' ' || line[i] == '\t')
-		i++;
-	n = next_component(line, &i, 0);
-	if (n < 0)
-		return (0);
-	rgb[0] = n;
-	n = next_component(line, &i, 0);
-	if (n < 0)
-		return (0);
-	rgb[1] = n;
-	n = next_component(line, &i, 1);
-	if (n < 0)
-		return (0);
-	rgb[2] = n;
+	i = 1;
+	k = 0;
+	while (k < 3)
+	{
+		n = next_component(line, &i, k == 2);
+		if (n < 0)
+			return (0);
+		rgb[k] = n;
+		k++;
+	}
 	return (1);
 }
