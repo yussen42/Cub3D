@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_name_checker.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yussen <yussen@student.42istanbul.com.tr   +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:54:54 by yussen            #+#    #+#             */
-/*   Updated: 2026/08/07 19:54:54 by yussen           ###   ########.tr       */
+/*   Updated: 2026/11/17 16:39:58 by yussen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
