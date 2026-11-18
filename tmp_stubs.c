@@ -1,11 +1,6 @@
 
 #include "cub3d.h"
 
-void	perform_dda(t_game *game)
-{
-	(void)game;
-}
-
 void	draw_column(t_game *game, int screen_x)
 {
 	(void)game;
