@@ -6,40 +6,29 @@
 /*   By: eratasoy <eratasoy@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 20:41:07 by eratasoy          #+#    #+#             */
-/*   Updated: 2026/11/18 20:47:21 by eratasoy         ###   ########.tr       */
+/*   Updated: 2026/11/18 20:57:55 by eratasoy         ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 /*
- * Moves the player by (sx, sy) unless that would push it into a wall.
- * The player is a square of half-size PLAYER_RADIUS, not a point, so
- * the camera always stays at least PLAYER_RADIUS away from any wall:
- * the hit distance never gets close to 0 and the camera can never reach
- * a wall corner and see through it.
- * Each axis is tested on its own: only the two corners on the side we
- * move towards (the leading edge) can enter a new cell. If x is blocked
- * but y is free the player still slides along the wall.
+ * Moves the player by (sx, sy) only if the new position is a floor cell.
+ * is_wall_at treats walls, spaces and everything outside the map as
+ * solid, so the player can never leave the map or stand inside a wall.
+ * If the target is solid the key press is simply ignored.
  */
 static void	walk(t_game *game, double sx, double sy)
 {
-	double	edge;
+	double	next_x;
+	double	next_y;
 
-	if (sx > 0)
-		edge = game->cam_x + sx + PLAYER_RADIUS;
-	else
-		edge = game->cam_x + sx - PLAYER_RADIUS;
-	if (!is_wall_at(game, edge, game->cam_y - PLAYER_RADIUS)
-		&& !is_wall_at(game, edge, game->cam_y + PLAYER_RADIUS))
-		game->cam_x += sx;
-	if (sy > 0)
-		edge = game->cam_y + sy + PLAYER_RADIUS;
-	else
-		edge = game->cam_y + sy - PLAYER_RADIUS;
-	if (!is_wall_at(game, game->cam_x - PLAYER_RADIUS, edge)
-		&& !is_wall_at(game, game->cam_x + PLAYER_RADIUS, edge))
-		game->cam_y += sy;
+	next_x = game->cam_x + sx;
+	next_y = game->cam_y + sy;
+	if (is_wall_at(game, next_x, next_y))
+		return ;
+	game->cam_x = next_x;
+	game->cam_y = next_y;
 }
 
 /* forward: along the view direction */

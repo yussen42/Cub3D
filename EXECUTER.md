@@ -179,17 +179,20 @@ Kontrol: Kuzey `(0,-1)` +90° → `(1, 0)` = Doğu. ✓
 * **W/S:** `dir` yönünde ileri/geri, `MOVE_SPEED` kadar.
 * **A/D:** `dir`'i 90° döndürerek yana kayma. y aşağı baktığı için
   `(x, y)`'nin sağı `(-y, x)`, solu `(y, -x)`.
-* **`walk`:** Oyuncu bir nokta değil, yarıçapı `PLAYER_RADIUS = 0.2` olan
-  küçük bir kare. Önce sadece x, sonra sadece y denenir. Gidilen taraftaki
-  iki köşe (öncü kenar) yeni bir duvar hücresine giriyorsa o eksen iptal
-  edilir. Böylece:
-  * Kamera her duvardan en az 0.2 uzakta kalır, uzaklık 0'a yaklaşmaz ve
-    kamera duvar köşesinin içine girip duvarın arkasını göremez. (Duvara
-    0.2'den bakınca dilim 720/0.2 = 3600 px olur ve ekranın tamamı duvar
-    olur, bu normal.)
-  * Duvara çapraz yürüyünce takılmaz, **duvar boyunca kayar**.
-  * Kare 0.4 genişliğinde (< 1 hücre), adım 0.05 olduğu için duvarın içinden
-    geçilemez (tunnelling yok).
+* **`walk`:** Gidilecek yeni nokta (`cam + adım`) hesaplanır. O nokta
+  `is_wall_at` ile katıysa (duvar, boşluk veya harita dışı) tuş basışı
+  **yok sayılır**, değilse oyuncu oraya taşınır. Bu kadar.
+  * Bu, mandatory için gereken en basit kontrol: oyuncu haritadan çıkamaz ve
+    bir duvarın içinde duramaz. Kontrol olmasaydı duvarların içine/haritanın
+    dışına yürünür ve görüntü bozulurdu.
+  * Bilerek **bonus'taki "wall collisions" yapılmadı**: oyuncunun bir boyutu
+    (yarıçapı) yok ve duvar boyunca kayma yok. Duvara çapraz yürüyünce
+    oyuncu kaymaz, olduğu yerde durur.
+  * Oyuncu duvara çok yaklaşabilir (ör. 0.01). Bu durumda `dist` çok
+    küçülür, dilim ekrandan taşar ve ekranın tamamı duvar olur. Bu normal:
+    `measure_wall` `dist`'i 0.0001'in altına düşürmez, `texel` `long`
+    kullanır, çizim pencereye kırpılır. Taşma veya çökme olmaz.
+  * Adım 0.05 olduğu için duvar atlanamaz: bir duvar hücresi 1 birim kalın.
 * **`is_wall_at(x, y)`:** Harita satırları farklı uzunlukta olabilir ve
   boşluk (`' '`) "hiçlik" demektir. Bu yüzden `'0'` olmayan her şey katıdır:
   negatif koordinat, son satırın ötesi, satır sonunun ötesi, `'1'` ve
@@ -201,7 +204,7 @@ Kontrol: Kuzey `(0,-1)` +90° → `(1, 0)` = Doğu. ✓
 
 `cub3d.h` içine **sadece ekleme** yapıldı, parser'ın hiçbir alanı değişmedi:
 
-* `PLAYER_RADIUS`, `SIDE_X`, `SIDE_Y` define'ları
+* `SIDE_X`, `SIDE_Y` define'ları
 * `t_ray` struct'ı
 * `t_game` içinde `t_ray ray;` alanı
 
@@ -222,7 +225,8 @@ ve executer dosyaları eklendi. Parser'ın Makefile'daki notu da bunu istiyordu.
 | FOV nasıl değişir? | `FOV_PLANE` (0.66). Büyütürsen görüş açısı genişler. |
 | Texture neden ters değil? | Güney ve batı yüzlerinde `tex_x` aynalanıyor. |
 | Dönüş nasıl? | `dir` ve `plane`'e aynı döndürme matrisi. |
-| Duvardan neden geçemiyorum? | `walk` öncü kenarın köşelerini `is_wall_at` ile kontrol ediyor; eksenler ayrı ayrı. |
+| Duvardan neden geçemiyorum? | `walk` yeni noktayı `is_wall_at` ile soruyor; katıysa hareket yapılmıyor. |
+| Bu bonus'taki wall collision değil mi? | Hayır: oyuncunun boyutu yok, kayma yok. Sadece haritadan çıkmayı ve duvarın içine girmeyi engelleyen asgari kontrol. Olmasa program bozuk görüntü verirdi. |
 | Harita dışına çıkılabilir mi? | Hayır: `is_wall_at` harita dışını ve boşlukları katı sayıyor. |
 | Pencere küçültünce/başka pencereye geçince? | `mlx_loop_hook` her döngüde yeniden çiziyor, bozulmuyor. |
 | ESC / kırmızı çarpı? | `close_game` → `free_game` (image'lar, pencere, display, harita, path'ler) → `exit(0)`. Valgrind: leak yok. |
@@ -234,7 +238,6 @@ ve executer dosyaları eklendi. Parser'ın Makefile'daki notu da bunu istiyordu.
 |---|---|
 | Daha hızlı yürü / dön | `cub3d.h` → `MOVE_SPEED`, `ROT_SPEED` |
 | Görüş açısını değiştir | `cub3d.h` → `FOV_PLANE` |
-| Duvara daha çok/az yaklaşabil | `cub3d.h` → `PLAYER_RADIUS` (0.5'ten küçük olmalı) |
 | Texture yönlerini değiştir | `draw_wall.c` → `pick_texture` |
 | Uzak duvarları karart (gölge) | `draw_column` içinde rengi `dist`'e göre böl (ör. her kanalı `1 + dist*0.2`'ye) |
 | Dikey çizgi yerine tek renk duvar | `draw_column` içinde `texel` yerine sabit renk |
@@ -278,14 +281,14 @@ dosyalarımızı her birinin her `.c` dosyasıyla MOSS tarzı parmak iziyle
 | map_query.c | %0.0 | %24 |
 | draw_wall.c | %0.9 | %15 |
 | player_turn.c | %0.0 | %16 |
-| player_move.c | %0.0 | %5 |
+| player_move.c | %0.0 | %5 (eski sürümde ölçüldü, kod artık daha da kısa) |
 
 Karşılaştırma için, alakasız repoların birbirine benzerliği: isimler dahil
 p90 %1.5, sadece yapıda DDA dosyalarında %50'ye kadar. `raycast_setup.c`'deki
 yapı benzerliği, herkesin kullandığı lodev DDA başlangıç formülünden
 (`step`, ilk çizgiye mesafe, `|1/dx|`) geliyor. Bu matematik zorunlu ve
 alakasız repolar arasında da aynı seviyede. Bizim isimlerimiz (`reach_x`,
-`cross_x`, `aim_x`, `cell_crossing`, `slice_h`, `walk`, `PLAYER_RADIUS` …) ve
+`cross_x`, `aim_x`, `cell_crossing`, `slice_h`, `walk` …) ve
 yorumlarımız 20 reponun hiçbirinde yok. Savunmada "DDA'yı lodev tutorial'ından
 öğrendim, kendi yapımla yazdım" demen yeterli. Kaynak zaten README'de var.
 

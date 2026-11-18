@@ -46,7 +46,6 @@
 # define KEY_RIGHT   65363
 
 /* [eratasoy] executer constants */
-# define PLAYER_RADIUS 0.2
 # define SIDE_X 0
 # define SIDE_Y 1
 
