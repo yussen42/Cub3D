@@ -28,6 +28,7 @@ SRC =	main.c\
 		put_texture.c\
 		free_img.c\
 		raycast_setup.c\
+		map_query.c\
 		tmp_stubs.c\
 		get_next_line/get_next_line.c\
 		get_next_line/get_next_line_utils.c
