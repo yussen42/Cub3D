@@ -1,12 +1,6 @@
 
 #include "cub3d.h"
 
-void	compute_ray(t_game *game, int screen_x)
-{
-	(void)game;
-	(void)screen_x;
-}
-
 void	perform_dda(t_game *game)
 {
 	(void)game;
