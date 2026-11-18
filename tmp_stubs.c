@@ -20,13 +20,3 @@ void	d_helper(t_game *game)
 {
 	(void)game;
 }
-
-void	left_helper(t_game *game)
-{
-	(void)game;
-}
-
-void	right_helper(t_game *game)
-{
-	(void)game;
-}
