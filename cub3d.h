@@ -45,6 +45,37 @@
 # define KEY_LEFT    65361
 # define KEY_RIGHT   65363
 
+/* [eratasoy] executer constants */
+# define PLAYER_RADIUS 0.2
+# define SIDE_X 0
+# define SIDE_Y 1
+
+/*
+ * [eratasoy] state of the ray cast for one screen column.
+ * filled by compute_ray, advanced by perform_dda, read by draw_column.
+ */
+typedef struct s_ray
+{
+	double	dx;
+	double	dy;
+	int		cell_x;
+	int		cell_y;
+	int		step_x;
+	int		step_y;
+	double	cross_x;
+	double	cross_y;
+	double	reach_x;
+	double	reach_y;
+	int		side;
+	double	dist;
+	int		slice_h;
+	int		top;
+	int		bottom;
+	void	*tex;
+	int		tex_w;
+	int		tex_h;
+}	t_ray;
+
 typedef struct s_game
 {
 	void	*mlx;
@@ -62,6 +93,7 @@ typedef struct s_game
 	double	dir_y;         /* [eratasoy] viewing direction vector */
 	double	plane_x;       /* [eratasoy] camera plane, defines FOV width */
 	double	plane_y;       /* [eratasoy] camera plane, defines FOV width */
+	t_ray	ray;
 	int		floor_rgb[3];  /* [yussen] parsed from F line */
 	int		ceil_rgb[3];   /* [yussen] parsed from C line */
 	int		floor_color;   /* [yussen] 0xRRGGBB, used in put_texture */
