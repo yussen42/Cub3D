@@ -72,8 +72,11 @@ typedef struct s_ray
 	int		top;
 	int		bottom;
 	void	*tex;
+	char	*tex_addr;
 	int		tex_w;
 	int		tex_h;
+	int		tex_bpp;
+	int		tex_line;
 }	t_ray;
 
 typedef struct s_game
