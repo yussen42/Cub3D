@@ -6,7 +6,7 @@
 /*   By: eratasoy <eratasoy@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 20:41:07 by eratasoy          #+#    #+#             */
-/*   Updated: 2026/11/18 20:41:07 by eratasoy         ###   ########.tr       */
+/*   Updated: 2026/11/18 20:47:21 by eratasoy         ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,9 @@
 /*
  * Moves the player by (sx, sy) unless that would push it into a wall.
  * The player is a square of half-size PLAYER_RADIUS, not a point, so
- * the camera never gets so close that a wall fills the whole screen.
+ * the camera always stays at least PLAYER_RADIUS away from any wall:
+ * the hit distance never gets close to 0 and the camera can never reach
+ * a wall corner and see through it.
  * Each axis is tested on its own: only the two corners on the side we
  * move towards (the leading edge) can enter a new cell. If x is blocked
  * but y is free the player still slides along the wall.
