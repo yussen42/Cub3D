@@ -1,1 +1,4 @@
 minilibx-linux/
+*.o
+*.a
+cub3D
