@@ -8,7 +8,6 @@ MLX_DIR		= minilibx-linux
 MLX			= $(MLX_DIR)/libmlx.a
 MLX_FLAGS	= -L$(MLX_DIR) -lmlx -lXext -lX11
 
-# tmp_stubs.c: eratasoy'un kodu merge edilince bu satiri SIL
 SRC =	main.c\
 		file_name_checker.c\
 		read_map.c\
@@ -27,7 +26,12 @@ SRC =	main.c\
 		the_game.c\
 		put_texture.c\
 		free_img.c\
-		tmp_stubs.c\
+		raycast_setup.c\
+		raycast_dda.c\
+		map_query.c\
+		draw_wall.c\
+		player_turn.c\
+		player_move.c\
 		get_next_line/get_next_line.c\
 		get_next_line/get_next_line_utils.c
 
