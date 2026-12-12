@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast_setup.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*   By: eratasoy@student.42istanbul.com.tr         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 20:37:55 by yussen            #+#    #+#             */
-/*   Updated: 2026/11/18 20:37:55 by yussen           ###   ########.tr       */
+/*   Created: 2026/11/18 20:37:55 by eratasoy          #+#    #+#             */
+/*   Updated: 2026/11/18 20:37:55 by eratasoy         ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
