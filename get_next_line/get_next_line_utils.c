@@ -32,7 +32,6 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		res[i] = s1[i];
 		i++;
 	}
-	
 	while (s2[j])
 	{
 		res[i + j] = s2[j];

@@ -71,7 +71,7 @@ static void	copy_map_lines(t_game *game, char **lines, int start_index)
 			exit_error(game, "memory allocation failed");
 		len = ft_strlen(game->map[i]);
 		while (len > 0 && (game->map[i][len - 1] == '\n'
-				|| game->map[i][len - 1] == '\r'))
+			|| game->map[i][len - 1] == '\r'))
 			game->map[i][--len] = '\0';
 		if (len > game->cols)
 			game->cols = len;

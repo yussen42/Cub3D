@@ -6,7 +6,7 @@
 /*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 18:57:06 by yussen            #+#    #+#             */
-/*   Updated: 2026/11/17 16:39:38 by yussen           ###   ########.fr       */
+/*   Updated: 2026/11/18 20:22:24 by yussen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	free_game(t_game *game)
 
 void	exit_error(t_game *game, char *msg)
 {
-	ft_putstr_fd("Error\n", 2);
+	ft_putstr_fd("Error: ", 2);
 	if (msg)
 	{
 		ft_putstr_fd(msg, 2);

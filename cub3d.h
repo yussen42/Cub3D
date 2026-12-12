@@ -82,39 +82,39 @@ typedef struct s_game
 {
 	void	*mlx;
 	void	*win;
-	char	**lines;       /* [yussen] raw .cub lines, freed after parse */
+	char	**lines; /* [yussen] raw .cub lines, freed after parse */
 	char	**map;
 	int		rows;
 	int		cols;
-	int		player_x;      /* [yussen] grid start pos, set by check_diff_c */
-	int		player_y;      /* [yussen] grid start pos, set by check_diff_c */
-	char	player_dir;    /* [yussen] raw 'N','S','E','W' read from map */
-	double	cam_x;         /* [eratasoy] player pos, updated every frame */
-	double	cam_y;         /* [eratasoy] player pos, updated every frame */
-	double	dir_x;         /* [eratasoy] viewing direction vector */
-	double	dir_y;         /* [eratasoy] viewing direction vector */
-	double	plane_x;       /* [eratasoy] camera plane, defines FOV width */
-	double	plane_y;       /* [eratasoy] camera plane, defines FOV width */
+	int		player_x; /* [yussen] grid start pos, set by check_diff_c */
+	int		player_y; /* [yussen] grid start pos, set by check_diff_c */
+	char	player_dir; /* [yussen] raw 'N','S','E','W' read from map */
+	double	cam_x; /* [eratasoy] player pos, updated every frame */
+	double	cam_y; /* [eratasoy] player pos, updated every frame */
+	double	dir_x; /* [eratasoy] viewing direction vector */
+	double	dir_y; /* [eratasoy] viewing direction vector */
+	double	plane_x; /* [eratasoy] camera plane, defines FOV width */
+	double	plane_y; /* [eratasoy] camera plane, defines FOV width */
 	t_ray	ray;
-	int		floor_rgb[3];  /* [yussen] parsed from F line */
-	int		ceil_rgb[3];   /* [yussen] parsed from C line */
-	int		floor_color;   /* [yussen] 0xRRGGBB, used in put_texture */
-	int		ceil_color;    /* [yussen] 0xRRGGBB, used in put_texture */
-	int		width;         /* frame buffer width, same as WIN_WIDTH */
-	int		height;        /* frame buffer height, same as WIN_HEIGHT */
-	void	*frame_img;    /* [yussen inits / eratasoy fills] render buffer */
-	char	*frame_addr;   /* [eratasoy] raw pixel address of frame_img */
+	int		floor_rgb[3]; /* [yussen] parsed from F line */
+	int		ceil_rgb[3]; /* [yussen] parsed from C line */
+	int		floor_color; /* [yussen] 0xRRGGBB, used in put_texture */
+	int		ceil_color; /* [yussen] 0xRRGGBB, used in put_texture */
+	int		width; /* frame buffer width, same as WIN_WIDTH */
+	int		height; /* frame buffer height, same as WIN_HEIGHT */
+	void	*frame_img; /* [yussen inits / eratasoy fills] render buffer */
+	char	*frame_addr; /* [eratasoy] raw pixel address of frame_img */
 	int		frame_bpp;
 	int		frame_line_len;
 	int		frame_endian;
-	void	*t_no;         /* [yussen] north texture image (xpm) */
-	void	*t_so;         /* [yussen] south texture image */
-	void	*t_we;         /* [yussen] west texture image */
-	void	*t_ea;         /* [yussen] east texture image */
-	char	*no_path;      /* [yussen] path string parsed from NO line */
-	char	*so_path;      /* [yussen] path string parsed from SO line */
-	char	*we_path;      /* [yussen] path string parsed from WE line */
-	char	*ea_path;      /* [yussen] path string parsed from EA line */
+	void	*t_no; /* [yussen] north texture image (xpm) */
+	void	*t_so; /* [yussen] south texture image */
+	void	*t_we; /* [yussen] west texture image */
+	void	*t_ea; /* [yussen] east texture image */
+	char	*no_path; /* [yussen] path string parsed from NO line */
+	char	*so_path; /* [yussen] path string parsed from SO line */
+	char	*we_path; /* [yussen] path string parsed from WE line */
+	char	*ea_path; /* [yussen] path string parsed from EA line */
 	int		no_width;
 	int		no_height;
 	int		so_width;
