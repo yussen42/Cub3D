@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   put_texture.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 12:00:00 by yussen            #+#    #+#             */
-/*   Updated: 2026/11/17 16:42:14 by yussen           ###   ########.fr       */
+/*   Updated: 2026/11/17 16:42:14 by yussen           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,6 @@ static void	draw_background(t_game *game)
 	}
 }
 
-/*
- * Her frame'de mlx_loop_hook tarafindan cagrilir:
- * 1) tavan / zemin renkleri frame buffer'a boyanir  [yussen]
- * 2) her ekran sutunu icin ray atilir ve duvar cizilir [eratasoy]
- * 3) hazir frame tek seferde pencereye basilir        [yussen]
- */
 void	put_texture(t_game *game)
 {
 	int	x;

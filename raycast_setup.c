@@ -3,20 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   raycast_setup.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eratasoy <eratasoy@student.42istanbul.c    +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 20:37:55 by eratasoy          #+#    #+#             */
-/*   Updated: 2026/11/18 20:37:55 by eratasoy         ###   ########.tr       */
+/*   Created: 2026/11/18 20:37:55 by yussen            #+#    #+#             */
+/*   Updated: 2026/11/18 20:37:55 by yussen           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-/*
- * Length of ray needed to move exactly one cell along an axis.
- * A ray parallel to the axis (component == 0) never crosses it,
- * so a huge value is returned instead of dividing by zero.
- */
 static double	cell_crossing(double component)
 {
 	if (component == 0.0)
@@ -24,10 +19,6 @@ static double	cell_crossing(double component)
 	return (fabs(1.0 / component));
 }
 
-/*
- * Chooses left/right walking direction and the ray length from the
- * camera to the first vertical grid line in that direction.
- */
 static void	aim_x(t_game *game, t_ray *r)
 {
 	if (r->dx < 0)
@@ -42,7 +33,6 @@ static void	aim_x(t_game *game, t_ray *r)
 	}
 }
 
-/* Same idea as aim_x, for up/down and horizontal grid lines. */
 static void	aim_y(t_game *game, t_ray *r)
 {
 	if (r->dy < 0)
@@ -57,11 +47,6 @@ static void	aim_y(t_game *game, t_ray *r)
 	}
 }
 
-/*
- * Builds the ray that goes through column screen_x.
- * offset runs from -1 (left edge) to +1 (right edge); the ray direction
- * is the view direction pushed sideways along the camera plane by offset.
- */
 void	compute_ray(t_game *game, int screen_x)
 {
 	t_ray	*r;

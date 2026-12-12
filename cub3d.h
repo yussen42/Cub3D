@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 02:24:12 by yussen            #+#    #+#             */
-/*   Updated: 2026/11/17 16:39:22 by yussen           ###   ########.fr       */
+/*   Updated: 2026/11/17 16:39:22 by yussen           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,10 @@
 # define ID_F  4
 # define ID_C  5
 
-/* X11 event codes used with mlx_hook */
 # define ON_KEYDOWN   2
 # define ON_DESTROY   17
 # define KEYPRESS_MASK 1
 
-/* Linux (X11) keycodes */
 # define KEY_ESC     65307
 # define KEY_W       119
 # define KEY_A       97
@@ -45,14 +43,9 @@
 # define KEY_LEFT    65361
 # define KEY_RIGHT   65363
 
-/* [eratasoy] executer constants */
 # define SIDE_X 0
 # define SIDE_Y 1
 
-/*
- * [eratasoy] state of the ray cast for one screen column.
- * filled by compute_ray, advanced by perform_dda, read by draw_column.
- */
 typedef struct s_ray
 {
 	double	dx;
@@ -82,39 +75,39 @@ typedef struct s_game
 {
 	void	*mlx;
 	void	*win;
-	char	**lines; /* [yussen] raw .cub lines, freed after parse */
+	char	**lines;
 	char	**map;
 	int		rows;
 	int		cols;
-	int		player_x; /* [yussen] grid start pos, set by check_diff_c */
-	int		player_y; /* [yussen] grid start pos, set by check_diff_c */
-	char	player_dir; /* [yussen] raw 'N','S','E','W' read from map */
-	double	cam_x; /* [eratasoy] player pos, updated every frame */
-	double	cam_y; /* [eratasoy] player pos, updated every frame */
-	double	dir_x; /* [eratasoy] viewing direction vector */
-	double	dir_y; /* [eratasoy] viewing direction vector */
-	double	plane_x; /* [eratasoy] camera plane, defines FOV width */
-	double	plane_y; /* [eratasoy] camera plane, defines FOV width */
+	int		player_x;
+	int		player_y;
+	char	player_dir;
+	double	cam_x;
+	double	cam_y;
+	double	dir_x;
+	double	dir_y;
+	double	plane_x;
+	double	plane_y;
 	t_ray	ray;
-	int		floor_rgb[3]; /* [yussen] parsed from F line */
-	int		ceil_rgb[3]; /* [yussen] parsed from C line */
-	int		floor_color; /* [yussen] 0xRRGGBB, used in put_texture */
-	int		ceil_color; /* [yussen] 0xRRGGBB, used in put_texture */
-	int		width; /* frame buffer width, same as WIN_WIDTH */
-	int		height; /* frame buffer height, same as WIN_HEIGHT */
-	void	*frame_img; /* [yussen inits / eratasoy fills] render buffer */
-	char	*frame_addr; /* [eratasoy] raw pixel address of frame_img */
+	int		floor_rgb[3];
+	int		ceil_rgb[3];
+	int		floor_color;
+	int		ceil_color;
+	int		width;
+	int		height;
+	void	*frame_img;
+	char	*frame_addr;
 	int		frame_bpp;
 	int		frame_line_len;
 	int		frame_endian;
-	void	*t_no; /* [yussen] north texture image (xpm) */
-	void	*t_so; /* [yussen] south texture image */
-	void	*t_we; /* [yussen] west texture image */
-	void	*t_ea; /* [yussen] east texture image */
-	char	*no_path; /* [yussen] path string parsed from NO line */
-	char	*so_path; /* [yussen] path string parsed from SO line */
-	char	*we_path; /* [yussen] path string parsed from WE line */
-	char	*ea_path; /* [yussen] path string parsed from EA line */
+	void	*t_no;
+	void	*t_so;
+	void	*t_we;
+	void	*t_ea;
+	char	*no_path;
+	char	*so_path;
+	char	*we_path;
+	char	*ea_path;
 	int		no_width;
 	int		no_height;
 	int		so_width;
@@ -126,7 +119,6 @@ typedef struct s_game
 	int		movement_count;
 }	t_game;
 
-/* main / setup / cleanup -- [yussen] */
 int		main(int ac, char **av);
 void	exit_error(t_game *game, char *msg);
 void	free_game(t_game *game);
@@ -135,7 +127,6 @@ void	init_game(t_game *game);
 void	init_player(t_game *game);
 void	init_textures(t_game *game);
 
-/* parsing -- [yussen] */
 char	**read_map(int fd, t_game *game);
 int		parse_map(t_game *game, char **lines);
 void	check_missing_colors(t_game *game);
@@ -154,18 +145,15 @@ int		count_map_rows(t_game *game, char **lines, int start);
 void	free_map(char **map);
 void	error_map(t_game *game, int fd, char **map, char *msg);
 
-/* render loop / hooks -- [yussen] sets up, [eratasoy] fills logic */
 void	the_game(t_game *game);
 void	put_texture(t_game *game);
 void	put_pixel(t_game *game, int x, int y, int color);
 
-/* raycasting -- [eratasoy] */
 void	compute_ray(t_game *game, int screen_x);
 void	perform_dda(t_game *game);
 void	draw_column(t_game *game, int screen_x);
 int		choose_texture_x(t_game *game);
 
-/* input handlers -- [eratasoy] update cam / dir / plane fields */
 void	esc_helper(t_game *game);
 void	w_helper(t_game *game);
 void	a_helper(t_game *game);
@@ -175,7 +163,6 @@ void	left_helper(t_game *game);
 void	right_helper(t_game *game);
 int		is_wall_at(t_game *game, double x, double y);
 
-/* utils -- [yussen] */
 void	free_img(t_game *game);
 
 #endif

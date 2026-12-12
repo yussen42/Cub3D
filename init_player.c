@@ -3,21 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   init_player.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 12:00:00 by yussen            #+#    #+#             */
-/*   Updated: 2026/11/17 16:40:42 by yussen           ###   ########.fr       */
+/*   Updated: 2026/11/17 16:40:42 by yussen           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-/*
- * Map koordinatlari: x = sutun (saga dogru artar), y = satir (asagi dogru
- * artar). Bu yuzden N yonu dir_y = -1'dir.
- * Kamera duzlemi (plane) her zaman bakis yonunun SAG tarafina dik durur:
- * plane = (-dir_y, dir_x) * FOV_PLANE  -> 0.66 ile yaklasik 66 derece FOV.
- */
 static void	set_dir(t_game *game, double dir_x, double dir_y)
 {
 	game->dir_x = dir_x;

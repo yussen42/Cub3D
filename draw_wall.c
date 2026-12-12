@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   draw_wall.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eratasoy <eratasoy@student.42istanbul.c    +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 20:39:04 by eratasoy          #+#    #+#             */
-/*   Updated: 2026/11/18 20:39:04 by eratasoy         ###   ########.tr       */
+/*   Created: 2026/11/18 20:39:04 by yussen            #+#    #+#             */
+/*   Updated: 2026/11/18 20:39:04 by yussen           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,6 @@ static void	set_tex(t_ray *r, void *img, int w, int h)
 	r->tex_addr = mlx_get_data_addr(img, &r->tex_bpp, &r->tex_line, &endian);
 }
 
-/*
- * The texture is chosen by the direction the ray travels when it hits:
- * looking north (dy < 0) at a horizontal grid line shows NO, and so on.
- * So a player spawned with 'N' sees the NO texture straight ahead.
- */
 static void	pick_texture(t_game *game, t_ray *r)
 {
 	if (r->side == SIDE_Y && r->dy < 0)
@@ -39,14 +34,6 @@ static void	pick_texture(t_game *game, t_ray *r)
 		set_tex(r, game->t_we, game->we_width, game->we_height);
 }
 
-/*
- * Which texture column belongs to this wall hit.
- * hit is the exact coordinate along the wall where the ray landed; only
- * its fractional part (0..1, position inside the cell) is needed.
- * On south and west faces the wall runs the other way from the
- * viewer's left to right, so the column is mirrored to keep images
- * (and any text on them) the right way round.
- */
 int	choose_texture_x(t_game *game)
 {
 	t_ray	*r;
@@ -69,12 +56,6 @@ int	choose_texture_x(t_game *game)
 	return (tex_x);
 }
 
-/*
- * Colour of the texture at column tex_x for the pixel that is `depth`
- * pixels below the (unclipped) top of the slice. The slice is slice_h
- * pixels tall and the texture tex_h, so the row is scaled by
- * tex_h / slice_h. long avoids overflow for very tall slices.
- */
 static unsigned int	texel(t_ray *r, int tex_x, int depth)
 {
 	long	tex_y;
@@ -87,11 +68,6 @@ static unsigned int	texel(t_ray *r, int tex_x, int depth)
 	return (*(unsigned int *)src);
 }
 
-/*
- * Paints the wall part of one screen column. Ceiling and floor are
- * already in the frame (draw_background), only rows top..bottom are
- * overwritten, clipped to the window.
- */
 void	draw_column(t_game *game, int screen_x)
 {
 	t_ray	*r;

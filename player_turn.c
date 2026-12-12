@@ -3,23 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   player_turn.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eratasoy <eratasoy@student.42istanbul.c    +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 20:40:21 by eratasoy          #+#    #+#             */
-/*   Updated: 2026/11/18 20:40:21 by eratasoy         ###   ########.tr       */
+/*   Created: 2026/11/18 20:40:21 by yussen            #+#    #+#             */
+/*   Updated: 2026/11/18 20:40:21 by yussen           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-/*
- * Rotates the view by `angle` radians with the 2D rotation matrix
- *   | cos -sin |
- *   | sin  cos |
- * Both the view direction and the camera plane are rotated, so the
- * plane stays perpendicular to the direction and the FOV is unchanged.
- * The map y axis points down, so a positive angle turns to the right.
- */
 static void	turn(t_game *game, double angle)
 {
 	double	c;

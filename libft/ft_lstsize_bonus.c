@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstsize_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/20 16:43:43 by yussen            #+#    #+#             */
-/*   Updated: 2025/06/20 20:50:31 by yussen           ###   ########.fr       */
+/*   Updated: 2025/06/20 20:50:31 by yussen           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 

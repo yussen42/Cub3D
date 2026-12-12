@@ -3,23 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   map_query.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eratasoy <eratasoy@student.42istanbul.c    +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 20:38:19 by eratasoy          #+#    #+#             */
-/*   Updated: 2026/11/18 20:38:19 by eratasoy         ###   ########.tr       */
+/*   Created: 2026/11/18 20:38:19 by yussen            #+#    #+#             */
+/*   Updated: 2026/11/18 20:38:19 by yussen           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-/*
- * Answers "can nothing pass through the point (x, y)?".
- * Map rows have different lengths and may contain spaces (void), so
- * anything that is not a known floor cell '0' is treated as solid:
- * negative coordinates, rows past the end, columns past the row end,
- * walls '1' and spaces ' '. This keeps both rays and the player inside.
- * The negative check comes first because (int)-0.5 would round to 0.
- */
 int	is_wall_at(t_game *game, double x, double y)
 {
 	int	col;

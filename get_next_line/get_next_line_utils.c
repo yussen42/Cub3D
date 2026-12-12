@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:54:50 by yussen            #+#    #+#             */
-/*   Updated: 2026/09/03 16:47:07 by yussen           ###   ########.fr       */
+/*   Updated: 2026/09/03 16:47:07 by yussen           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_color_line.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yussen <yussen@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: yussen <yussen@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/03 16:18:20 by yussen            #+#    #+#             */
-/*   Updated: 2026/11/17 16:40:57 by yussen           ###   ########.fr       */
+/*   Updated: 2026/11/17 16:40:57 by yussen           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
